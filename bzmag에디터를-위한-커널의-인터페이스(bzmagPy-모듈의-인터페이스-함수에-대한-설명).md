@@ -1,6 +1,5 @@
-# bzmag에디터를 위한 커널의 인터페이스
+# bzmag에디터를 위한 커널의 인터페이스(bzmagPy 모듈의 인터페이스 함수에 대한 설명)
 
-(bzmagPy 모듈의 인터페이스 함수에 대한 설명)
 
 newobject(type_name)
 
@@ -18,6 +17,8 @@ Object클래스를 상속한 클래스(type_name)의 인스턴스를 생성. typ
 
 \>>> expr = bzmag.newobject(“Expression”)
 
+
+
 new(type_name, path)
 
 Node클래스를 상속한 클래스(type_name)의 인스턴스를 생성. 이때 Node는 트리형태로 관리되므로 생성될 위치인 경로를 두번째 인자로 넘거야 함. 모든 인자의 타입은 스트링임
@@ -27,6 +28,8 @@ Node클래스를 상속한 클래스(type_name)의 인스턴스를 생성. 이�
 \>>> node = bzmag.new(“Node”, “/geometry”)
 
 \>>> head = bzmag.new(“GeomHeadNode”, “/geometry/stator”)
+
+
 
 get(path)
 
@@ -38,6 +41,8 @@ get(path)
 
 \>>> geom_root = bzmag.get(“/geometry/stator”)
 
+
+
 getObjectByID(id)
 
 모든 Object는 고유 id를 가지는데, 이 id를 알고 있을 때 Object 인스턴스를 얻을 때 사용.
@@ -48,9 +53,13 @@ getObjectByID(id)
 
 \>>> expr = bzmag.getObjectByID(1020)
 
+
+
 getNodeByID(id)
 
 getObjectByID()함수와 거의 동일하나 Node 인스턴스를 얻을 때 사용함
+
+
 
 ls()
 
@@ -61,6 +70,8 @@ ls()
 \>>> import bzmagPy as bzmag
 
 \>>> bzmag.ls()
+
+
 
 pushcwn(node)
 
@@ -76,9 +87,13 @@ node를 현재 워킹 노드로 설정함 (커맨트 프롬프트상에서 cd �
 
 \>>> bzmag.ls()
 
+
+
 popcwn()
 
 현재 워킹노드를 없애고, 기존 워킹노드로 돌아감. 워킹노드는 최초 루트 (경로상으로는 ‘/’)이고 pushcwn함수를 이용해 워킹노드를 스텍에 쌓을수 있음
+
+
 
 getModuleList()
 
@@ -92,6 +107,8 @@ getModuleList()
 
 ('Built-in', 'Engine', 'bzmagPy')
 
+
+
 getTypeList("Engine")
 
 커널에 등록된 특정 모듈에서 사용할 수 있는 클래스 타입 리스트를 얻음
@@ -104,6 +121,8 @@ getTypeList("Engine")
 
 ('BCNode', 'CSNode', 'CoilNode', 'DataSetNode', 'DirichletBCNode', 'Expression', 'ExpressionServer', 'GeomBandNode', 'GeomBaseNode', 'GeomBooleanNode', 'GeomCircleNode', 'GeomCloneFromNode', 'GeomCloneToNode', 'GeomCoverLineNode', 'GeomCurveNode', 'GeomHeadNode', 'GeomHeadRefNode', 'GeomIntersectionNode', 'GeomLineNode', 'GeomMoveNode', 'GeomPrimitiveNode', 'GeomRectNode', 'GeomRotateNode', 'GeomSplitNode', 'GeomSubtractNode', 'GeomToTriangle', 'GeomUniteNode', 'MasterPeriodicBCNode', 'MaterialNode', 'MovingBandNode', 'SlavePeriodicBCNode', 'SolutionSetup', 'Transient', 'WindingNode')
 
+
+
 getDerivedTypes(type)
 
 주어진 타입을 상속한 타입들의 리스트를 출력함
@@ -115,6 +134,7 @@ getDerivedTypes(type)
 \>>> bzmag.getDerivedTypes("Node")
 
 ('GeomToTriangle', 'MaterialNode', 'WindingNode', 'GeomHeadRefNode', 'CoilNode', 'DataSetNode', 'Transient', 'ExpressionServer', 'CSNode', 'BCNode', 'SolutionSetup', 'GeomBaseNode')
+
 
 getTypeInfo(type)
 
